@@ -1,9 +1,26 @@
 # ATM Project
 money = 1000
 transaction = []
+PIN = "1234"
+
+# 🔐 PIN Authentication
+def authenticate():
+    attempts = 3
+    while attempts > 0:
+        user_pin = input("Enter PIN: ")
+        if user_pin == PIN:
+            print("Access Granted\n")
+            return True
+        else:
+            attempts -= 1
+            print(f"Wrong PIN! Attempts left: {attempts}")
+    print("Card Blocked!")
+    return False
+
 
 def display_balance():
     print("Balance:", money)
+
 
 def deposit():
     global money
@@ -11,6 +28,7 @@ def deposit():
     money += amount
     transaction.append(f"Deposit: ₹{amount}")
     print("Deposited")
+
 
 def withdraw():
     global money
@@ -22,6 +40,7 @@ def withdraw():
         transaction.append(f"Withdraw: ₹{amount}")
         print("Withdrawn")
 
+
 def show_statement():
     if not transaction:
         print("No transactions")
@@ -29,6 +48,7 @@ def show_statement():
         print("Statement:")
         for i in transaction:
             print(i)
+
 
 def menu():
     while True:
@@ -48,8 +68,12 @@ def menu():
         elif choice == "4":
             show_statement()
         elif choice == "5":
+            print("Thank you!")
             break
         else:
             print("Invalid choice")
 
-menu()
+
+
+if authenticate():
+    menu()
